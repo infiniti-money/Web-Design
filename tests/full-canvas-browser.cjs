@@ -4,7 +4,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const {buildPages}=require('../scripts/build-pages.cjs');
 (async()=>{
  const output=fs.mkdtempSync(path.join(os.tmpdir(),'atelier-canvas-'));buildPages({output});
- const server=http.createServer((req,res)=>{try{let f=path.resolve(output,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!f.startsWith(output+path.sep)&&f!==output)throw Error();if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',({'.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.woff2':'font/woff2'})[path.extname(f)]||'text/html; charset=utf-8');res.end(fs.readFileSync(f));}catch{res.writeHead(404).end();}});
+ const missing='du-an/qa-duong-dan-khong-ton-tai/';
+ const server=http.createServer((req,res)=>{try{const urlPath=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/Web-Design(?=\/)/,'');if(urlPath==='/'+missing){res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(fs.readFileSync(path.join(output,'404.html')));return;}let f=path.resolve(output,'.'+urlPath);if(!f.startsWith(output+path.sep)&&f!==output)throw Error();if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',({'.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.woff2':'font/woff2'})[path.extname(f)]||'text/html; charset=utf-8');res.end(fs.readFileSync(f));}catch{res.writeHead(404).end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser,writes=0;
  const routes=['','dich-vu/','dich-vu/thiet-ke-noi-that.html','dich-vu/thi-cong-noi-that.html','dich-vu/tu-van-trang-tri.html','du-an/','catalog.html','catalog/','kien-thuc.html','kien-thuc/ho-so-vat-lieu-noi-that-can-doi-chieu/','privacy.html','bai-viet.html'];
  const utilities=['404.html','payment-return.html','register.html','complete-profile.html','reset-password.html','set-password.html'];
@@ -33,6 +34,20 @@ const {buildPages}=require('../scripts/build-pages.cjs');
     if(route==='dich-vu/')assert.match(await page.locator('.card').first().evaluate(el=>getComputedStyle(el).backgroundColor),/^rgba\(/);
     if(route==='privacy.html'||route==='bai-viet.html')assert.match(await page.locator('main').evaluate(el=>getComputedStyle(el).backgroundColor),/^rgba\(/,'Reading/legal page uses a glass frame');
     if(route==='catalog.html')assert.match(await page.locator('.toolbar').evaluate(el=>getComputedStyle(el).backgroundColor),/^rgba\(/);
+   }
+  }
+  await page.setViewportSize({width:390,height:844});
+  for(const mount of ['', 'Web-Design/']){
+   const mounted=base+mount, url=mounted+missing;
+   const [stylesheet,missingPage]=await Promise.all([page.waitForResponse(r=>r.url().startsWith(mounted+'assets/utility-glass.css?'),{timeout:8000}),page.goto(url)]);
+   assert.equal(missingPage.status(),404,url);
+   assert.equal(stylesheet.status(),200,url+' stylesheet');
+   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::before').position),'fixed',url+' canvas');
+   for(const [label,target] of [['Về trang chủ',''],['Xem catalog','catalog.html']]){
+    await page.goto(url);
+    const [response]=await Promise.all([page.waitForNavigation(),page.getByRole('link',{name:label,exact:true}).click()]);
+    assert.equal(response.status(),200);
+    assert.equal(page.url(),mounted+target);
    }
   }
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});await nojs.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await nojs.newPage();await p.goto(base+'register.html');assert.equal(await p.locator('form').isVisible(),true);await p.goto(base+'reset-password.html');assert.equal(await p.locator('#request-form').isVisible(),true);
