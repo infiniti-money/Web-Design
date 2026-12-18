@@ -65,3 +65,13 @@ test("Cron configuration keeps schedule outside of GitHub Actions", async () => 
   assert.match(conf, /workers_dev\s*=\s*false/);
   assert.match(conf, /crons\s*=\s*\["17 \*\/6 \* \* \*"\]/);
 });
+
+
+test("Worker chỉ nhận cron và không công khai route HTTP", async () => {
+  const { default: worker } = await workerPromise;
+  assert.deepEqual(Object.keys(worker), ["scheduled"]);
+  assert.equal(typeof worker.scheduled, "function");
+  const fs = require("node:fs");
+  const config = fs.readFileSync("cloudflare/supabase-keepalive/wrangler.toml", "utf8");
+  assert.doesNotMatch(config, /^\s*(?:routes?\s*=|\[\[routes\]\])/m);
+});
