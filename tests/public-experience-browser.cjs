@@ -17,6 +17,30 @@ const {buildPages}=require('../scripts/build-pages.cjs');
   await page.setViewportSize({width:390,height:844});await page.goto(base);const rail=page.locator('.service-grid'),controls=page.locator('.service-grid + .atelier-rail-controls');await rail.scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.service-grid').dataset.atelierReveal!=='pending');assert.equal(await controls.isVisible(),true);assert.equal(await controls.locator('button').first().isDisabled(),true);await controls.locator('button').last().click();await page.waitForFunction(()=>document.querySelector('.service-grid').scrollLeft>30&&!document.querySelector('.service-grid + .atelier-rail-controls button').disabled);assert.equal(await controls.locator('button').first().isEnabled(),true);await rail.evaluate(x=>x.scrollTo({left:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('.service-grid').scrollLeft<1);await rail.focus();await page.keyboard.press('ArrowRight');await page.waitForFunction(()=>document.querySelector('.service-grid').scrollLeft>0);assert.equal(await page.locator('#hero-video').getAttribute('src'),null);
   await page.goto(base);assert.ok(await page.locator('[data-atelier-reveal=pending]').count()>0);await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelectorAll('[data-atelier-reveal=pending]').length===0);assert.equal(await rail.evaluate(x=>getComputedStyle(x).transitionDuration),'0s');
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:844}});await nojs.route('**/*',r=>r.request().url().startsWith(base)&&!r.request().url().endsWith('.woff2')?r.continue():r.abort());const fallback=await nojs.newPage();await fallback.goto(base+'dich-vu/');assert.equal(await fallback.locator('h1').isVisible(),true);await fallback.locator('.public-menu summary').click();assert.equal(await fallback.locator('.public-menu nav').isVisible(),true);assert.equal(await fallback.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await fallback.goto(base);assert.equal(await fallback.locator('.atelier-discover-grid a').count(),4);await fallback.locator('.service-grid').scrollIntoViewIfNeeded();assert.equal(await fallback.locator('.service').first().isVisible(),true);assert.equal(await fallback.locator('[data-atelier-reveal]').count(),0);
+  // Keep this scenario offline from any non-local service.
+  const privacyContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  await privacyContext.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  try{
+   const privacy=await privacyContext.newPage();
+   assert.equal((await privacy.goto(base+'privacy.html')).status(),200);
+   const contents=privacy.getByRole('navigation',{name:'Mục lục quyền riêng tư'});
+   const rights=contents.getByRole('link',{name:'Quyền của bạn',exact:true});
+   assert.equal(await rights.count(),1);
+   let focused=false;
+   for(let i=0;i<40&&!focused;i++){
+    await privacy.keyboard.press('Tab');
+    focused=await rights.evaluate(el=>document.activeElement===el);
+   }
+   assert.equal(focused,true,'Tab phải đến liên kết Quyền của bạn');
+   await privacy.keyboard.press('Enter');
+   await privacy.waitForURL(base+'privacy.html#quyen-cua-ban');
+   const heading=privacy.getByRole('heading',{name:'6. Quyền của bạn',exact:true});
+   assert.equal(await heading.evaluate(el=>document.activeElement===el),true,'Đích liên kết phải nhận focus');
+   const box=await heading.boundingBox();
+   assert.ok(box && box.y>=-1 && box.y+box.height<=844,'Tiêu đề đích phải nằm trong vùng nhìn sau khi cuộn');
+   assert.equal(await privacy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Mục lục quyền riêng tư: tràn ngang ở 390 px');
+   console.log('Privacy TOC PASS: Chromium 390 px, JavaScript disabled, Tab and Enter to rights heading, focus and scroll, no overflow, local requests only.');
+  }finally{await privacyContext.close();}
   const failedScript=await browser.newContext({viewport:{width:390,height:844}});await failedScript.route('**/*',r=>r.request().url().includes('public-experience.js')||!r.request().url().startsWith(base)?r.abort():r.continue());const p=await failedScript.newPage();await p.goto(base+'kien-thuc.html');await p.locator('.knowledge-card').last().scrollIntoViewIfNeeded();assert.equal(await p.locator('.knowledge-card').last().isVisible(),true);assert.equal(await p.locator('[data-atelier-reveal=pending]').count(),0);
   assert.equal(writes,0);assert.equal(videos,0);assert.deepEqual(errors,[]);console.log('Public experience PASS: 11 routes at 320/390/1024/1440, menu Escape/outside click/focus, native touch rails and buttons, reduced-motion change, no-JS/font failure/script failure, no overflow/API writes/autoplay video.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
