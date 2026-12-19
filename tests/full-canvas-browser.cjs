@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const {buildPages}=require('../scripts/build-pages.cjs');
 (async()=>{
  const output=fs.mkdtempSync(path.join(os.tmpdir(),'atelier-canvas-'));buildPages({output});
- const missing='du-an/qa-duong-dan-khong-ton-tai/';
+ const missing='du-an/qa/loi-duong-dan/khong-ton-tai/';
  const server=http.createServer((req,res)=>{try{const urlPath=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/Web-Design(?=\/)/,'');if(urlPath==='/'+missing){res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(fs.readFileSync(path.join(output,'404.html')));return;}let f=path.resolve(output,'.'+urlPath);if(!f.startsWith(output+path.sep)&&f!==output)throw Error();if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',({'.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.woff2':'font/woff2'})[path.extname(f)]||'text/html; charset=utf-8');res.end(fs.readFileSync(f));}catch{res.writeHead(404).end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser,writes=0;
  const routes=['','dich-vu/','dich-vu/thiet-ke-noi-that.html','dich-vu/thi-cong-noi-that.html','dich-vu/tu-van-trang-tri.html','du-an/','catalog.html','catalog/','kien-thuc.html','kien-thuc/ho-so-vat-lieu-noi-that-can-doi-chieu/','privacy.html','bai-viet.html'];
@@ -43,6 +43,23 @@ const {buildPages}=require('../scripts/build-pages.cjs');
    assert.equal(missingPage.status(),404,url);
    assert.equal(stylesheet.status(),200,url+' stylesheet');
    assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::before').position),'fixed',url+' canvas');
+   const keyboardPage=await context.newPage();
+   try{
+    await keyboardPage.setViewportSize({width:390,height:844});
+    assert.equal((await keyboardPage.goto(url)).status(),404,url);
+    assert.equal(await keyboardPage.evaluate(()=>innerWidth),390,url+' mobile viewport');
+    assert.equal(await keyboardPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,url+' overflow');
+    for(const [key,label] of [['Tab','Về trang chủ'],['Tab','Xem catalog'],['Shift+Tab','Về trang chủ'],['Tab','Xem catalog']]){
+     await keyboardPage.keyboard.press(key);
+     const link=keyboardPage.getByRole('link',{name:label,exact:true});
+     assert.equal(await link.evaluate(el=>el===document.activeElement),true,url+' '+key+' '+label);
+     const box=await link.boundingBox();
+     assert.ok(box && box.x>=-1 && box.x+box.width<=391 && box.y>=-1 && box.y+box.height<=845,url+' focused link must be visible');
+    }
+    const [response]=await Promise.all([keyboardPage.waitForNavigation(),keyboardPage.keyboard.press('Enter')]);
+    assert.equal(response.status(),200);
+    assert.equal(keyboardPage.url(),mounted+'catalog.html');
+   }finally{await keyboardPage.close();}
    for(const [label,target] of [['Về trang chủ',''],['Xem catalog','catalog.html']]){
     await page.goto(url);
     const [response]=await Promise.all([page.waitForNavigation(),page.getByRole('link',{name:label,exact:true}).click()]);
