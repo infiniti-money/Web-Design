@@ -13,6 +13,7 @@
 :root{--ink:#363636;--muted:#6e6e6e;--border:#e3e3e3;--paper:#fbfbfb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}header{padding:18px max(5%,calc((100% - 920px)/2));background:#2e2e2e;color:#ffffff}header a{color:inherit;text-decoration:none;font-weight:700;letter-spacing:.12em}
 main{max-width:920px;margin:auto;padding:55px 26px 90px}h1{font:normal clamp(32px,4vw,50px)/1.2 Georgia,serif;margin:4px 0 15px}h2{font:normal 27px Georgia,serif;margin:42px 0 12px}p,li{color:#515151}a{color:#606060}ul{padding-left:24px}small,.muted{color:var(--muted)}.note{border-left:3px solid #898989;padding:12px 18px;background:#f1f1f1;margin:28px 0}.back{display:inline-block;margin-top:25px}footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);font-size:13px}
+nav[aria-label="Mục lục quyền riêng tư"]{margin:24px 0}nav[aria-label="Mục lục quyền riêng tư"] ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 28px;margin:8px 0;padding-inline-start:24px}nav[aria-label="Mục lục quyền riêng tư"] a{display:inline-block;padding-block:4px;text-underline-offset:3px}h2[id][tabindex="-1"]{scroll-margin-top:24px}
 </style>
 <link rel="stylesheet" href="./assets/public-fonts.css?v=1.33.1"><link rel="stylesheet" href="./assets/public-shell.css?v=1.33.1"><link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/be-vietnam-pro-400-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/be-vietnam-pro-400-vietnamese.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/playfair-display-400-600-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/playfair-display-400-600-vietnamese.woff2"><link rel="expect" href="#public-ready" blocking="render"><link rel="stylesheet" href="./assets/public-experience.css?v=1.33.1"><script defer src="./assets/public-experience.js?v=1.33.1"></script><link rel="stylesheet" href="./assets/public-glass.css?v=1.33.1"><link rel="stylesheet" href="./assets/site-layout.css?v=1.33.1"><link rel="stylesheet" href="./assets/design-system.css?v=1.33.1"></head>
 <body class="public-page">
@@ -21,18 +22,34 @@ main{max-width:920px;margin:auto;padding:55px 26px 90px}h1{font:normal clamp(32p
 <small>Thông tin xử lý dữ liệu cá nhân · Cập nhật 31/10/2026</small>
 <h1>Chính sách quyền riêng tư</h1><span id="public-ready" hidden></span>
 <p>ATELIER HOME tôn trọng quyền riêng tư của người truy cập. Trang này giải thích cách website mẫu tiếp nhận và bảo vệ dữ liệu khi bạn chủ động gửi yêu cầu tư vấn nội thất.</p>
+<nav aria-label="Mục lục quyền riêng tư">
+  <strong>Mục lục</strong>
+  <ul>
+    <li><a href="#operator-title">Đơn vị vận hành và liên hệ</a></li>
+    <li><a href="#tai-khoan">Tài khoản nhân viên</a></li>
+    <li><a href="#du-lieu">Dữ liệu thu thập</a></li>
+    <li><a href="#muc-dich">Mục đích xử lý</a></li>
+    <li><a href="#luu-tru">Nơi lưu trữ</a></li>
+    <li><a href="#truy-cap">Quyền truy cập</a></li>
+    <li><a href="#thoi-han">Thời hạn lưu và xóa</a></li>
+    <li><a href="#quyen-cua-ban">Quyền của bạn</a></li>
+    <li><a href="#an-toan">An toàn kỹ thuật</a></li>
+    <li><a href="#cap-nhat">Cập nhật</a></li>
+    <li><a href="#tu-van-ai">Tư vấn AI</a></li>
+  </ul>
+</nav>
 <section aria-labelledby="operator-title" class="note">
-<h2 id="operator-title" style="margin:0 0 12px;font-size:26px">Đơn vị vận hành và liên hệ</h2>
+<h2 id="operator-title" tabindex="-1" style="margin:0 0 12px;font-size:26px">Đơn vị vận hành và liên hệ</h2>
 <p><strong>Tên sử dụng trên website:</strong> ATELIER HOME</p>
 <p><strong>Địa chỉ do chủ website cung cấp:</strong> <address style="display:inline;font-style:normal">Tân Phú, Việt Yên, Hưng Yên</address></p>
 <p><strong>Email liên hệ và tiếp nhận yêu cầu về dữ liệu cá nhân:</strong> <a href="mailto:infinitimoney@icloud.com">infinitimoney@icloud.com</a></p>
 <p><small>Tên và địa chỉ trên được công bố theo thông tin của chủ website; chưa có thông tin xác minh đăng ký pháp lý hoặc mã số doanh nghiệp. Chủ website cần đối chiếu thông tin hành chính trước khi sử dụng làm hồ sơ pháp lý chính thức.</small></p>
 </section>
-<h2>Tài khoản nhân viên và đăng ký sử dụng</h2>
+<h2 id="tai-khoan" tabindex="-1">Tài khoản nhân viên và đăng ký sử dụng</h2>
 <p>Khi đăng ký tài khoản, ATELIER HOME thu thập họ tên, email, ngày sinh và số điện thoại; mật khẩu được xử lý bởi Supabase Auth, không lưu dưới dạng văn bản rõ trên website. Ngày sinh và số điện thoại được người dùng cung cấp để Admin đối chiếu hồ sơ, liên hệ và quản lý tài khoản. Số điện thoại chưa được xác minh bằng SMS nên không dùng làm bằng chứng xác thực.</p>
 <p>Đăng nhập Google có thể nhận mã tài khoản, email, tên và ảnh đại diện do Google cung cấp tùy quyền được chấp nhận. Đăng nhập thành công không đồng nghĩa có quyền vào hệ thống CRM; tài khoản chỉ được cấp quyền sau khi Admin duyệt. Hệ thống không yêu cầu truy cập Gmail hay Google Drive.</p>
 <p>Dữ liệu đăng ký được xử lý qua Supabase Auth trên hạ tầng dự án tại Singapore. Tài khoản chưa được duyệt, bị từ chối hoặc không còn nhu cầu sử dụng có thể đề nghị xóa qua email liên hệ nêu trên. Dữ liệu tài khoản nhân viên được lưu trong thời gian tài khoản còn hoạt động và cần thiết để quản trị; khi ngừng sử dụng, đơn vị vận hành cần xóa hoặc ẩn danh theo chính sách lưu trữ và nghĩa vụ pháp luật áp dụng. Thời hạn lưu tài khoản này khác với hạn 12 tháng của hồ sơ tư vấn khách hàng.</p>
-<h2>1. Những dữ liệu được thu thập</h2>
+<h2 id="du-lieu" tabindex="-1">1. Những dữ liệu được thu thập</h2>
 <ul>
 <li>Khi gửi tư vấn: họ tên, số điện thoại, loại dịch vụ, loại không gian, nội dung và nhu cầu do bạn nhập.</li>
 <li>Hệ thống lưu thời điểm tạo yêu cầu, trạng thái xử lý, thời điểm xác nhận đồng ý và phiên bản thông báo quyền riêng tư mà bạn đã chấp thuận.</li>
@@ -40,24 +57,24 @@ main{max-width:920px;margin:auto;padding:55px 26px 90px}h1{font:normal clamp(32p
 <li>Cloudflare Turnstile đang được dùng để xác minh tương tác nhằm hạn chế biểu mẫu tự động; dịch vụ có thể xử lý tín hiệu trình duyệt và mạng cần thiết cho hoạt động chống bot.</li>
 </ul>
 <p>Không đề nghị cung cấp CCCD, tài khoản ngân hàng, mật khẩu hoặc thông tin nhạy cảm qua biểu mẫu.</p>
-<h2>2. Mục đích và căn cứ xử lý</h2>
+<h2 id="muc-dich" tabindex="-1">2. Mục đích và căn cứ xử lý</h2>
 <p>Thông tin được xử lý nhằm ghi nhận yêu cầu bạn chủ động gửi, liên hệ và tư vấn dịch vụ nội thất, sắp xếp công việc chăm sóc khách hàng, phòng chống gửi biểu mẫu tự động và bảo vệ hệ thống. Biểu mẫu yêu cầu bạn xác nhận đồng ý trước khi gửi. Việc không đồng ý có nghĩa bạn không sử dụng biểu mẫu này.</p>
-<h2>3. Nơi lưu trữ và đơn vị hỗ trợ xử lý</h2>
+<h2 id="luu-tru" tabindex="-1">3. Nơi lưu trữ và đơn vị hỗ trợ xử lý</h2>
 <p>Khi bạn bấm mở chat trực tiếp, trình duyệt kết nối với dịch vụ tawk.to để hỗ trợ trao đổi với nhân viên. Dịch vụ có thể nhận thông tin kỹ thuật kết nối và nội dung bạn tự nhập trong hội thoại. Website không tự chuyển các trường trong biểu mẫu tư vấn hoặc hồ sơ CRM sang widget chat. Đơn vị vận hành cần cấu hình riêng quyền nhân viên và thời hạn lưu hội thoại tại tawk.to; không mặc định áp dụng cơ chế xóa hồ sơ tư vấn của Supabase cho hội thoại bên dịch vụ này.</p>
 <p>Dữ liệu yêu cầu tư vấn được lưu trong cơ sở dữ liệu Supabase tại khu vực Singapore. Website được xuất bản bằng GitHub Pages. Các nội dung và tài nguyên công khai có thể được tải từ GitHub, Google Fonts, jsDelivr và Unsplash. Khi Turnstile được kích hoạt, việc kiểm tra chống bot thực hiện thông qua Cloudflare. Những đơn vị cung cấp hạ tầng này có thể nhận thông tin kỹ thuật kết nối cần thiết để cung cấp dịch vụ.</p>
-<h2>4. Ai có quyền truy cập dữ liệu?</h2>
+<h2 id="truy-cap" tabindex="-1">4. Ai có quyền truy cập dữ liệu?</h2>
 <p>Chỉ tài khoản được cấp vai trò quản trị trong hệ thống Supabase mới có thể xem và quản lý thông tin yêu cầu tư vấn. Khách truy cập không được đọc hồ sơ của người khác hoặc ghi trực tiếp vào bảng dữ liệu. Biểu mẫu được gửi qua API máy chủ có kiểm tra dữ liệu và giới hạn tần suất.</p>
-<h2>5. Thời hạn lưu và xóa dữ liệu</h2>
+<h2 id="thoi-han" tabindex="-1">5. Thời hạn lưu và xóa dữ liệu</h2>
 <p>ATELIER HOME lưu thông tin yêu cầu tư vấn trong tối đa <strong>12 tháng kể từ lần liên hệ cuối cùng được ghi nhận</strong> trên hệ thống. Nếu chưa có lần liên hệ nào, thời hạn 12 tháng tính từ lúc khách gửi biểu mẫu. Quản trị viên ghi nhận ngày liên hệ thực tế khi trao đổi với khách. Hồ sơ hết thời hạn được hệ thống kiểm tra và xóa tự động mỗi ngày. Nếu pháp luật yêu cầu tiếp tục lưu giữ một hồ sơ cụ thể, dữ liệu chỉ được giữ trong thời hạn cần thiết cho nghĩa vụ đó; khi hết thời hạn giữ lại, hồ sơ sẽ được xem xét xóa. Bạn cũng có thể yêu cầu xóa sớm theo quy định tại mục 6.</p>
-<h2>6. Quyền của bạn</h2>
+<h2 id="quyen-cua-ban" tabindex="-1">6. Quyền của bạn</h2>
 <p>Bạn có thể yêu cầu biết thông tin đang được xử lý, xem, chỉnh sửa, rút lại sự đồng ý hoặc xóa dữ liệu trong phạm vi pháp luật cho phép. Khi gửi yêu cầu, cần cung cấp thông tin đủ để xác minh quyền sở hữu dữ liệu; không gửi thêm thông tin nhạy cảm không cần thiết.</p>
 <p><strong>Kênh tiếp nhận yêu cầu quyền riêng tư:</strong> gửi email đến <a href="mailto:infinitimoney@icloud.com">infinitimoney@icloud.com</a>, nêu rõ nội dung cần hỗ trợ để ATELIER HOME tiếp nhận và xác minh phù hợp. Không gửi giấy tờ tùy thân hoặc thông tin nhạy cảm nếu chưa được yêu cầu theo kênh an toàn.</p>
-<h2>7. An toàn và giới hạn kỹ thuật</h2>
+<h2 id="an-toan" tabindex="-1">7. An toàn và giới hạn kỹ thuật</h2>
 <p>Website áp dụng Supabase Auth, phân quyền RLS, HTTPS, giới hạn tần suất gửi và bộ kiểm tra chống spam phía máy chủ. Việc truyền dữ liệu qua Internet không thể được bảo đảm an toàn tuyệt đối. Trình duyệt của quản trị viên có thể lưu phiên đăng nhập để duy trì xác thực; nên đăng xuất trên thiết bị dùng chung.</p>
-<h2>8. Cập nhật</h2>
+<h2 id="cap-nhat" tabindex="-1">8. Cập nhật</h2>
 <p>Chính sách có thể được cập nhật khi thay đổi tính năng, nhà cung cấp dịch vụ, quy trình lưu trữ hay thông tin đơn vị vận hành. Phiên bản mới sẽ được công bố tại đường dẫn này.</p>
 <a class="back" href="./index.html">← Quay lại trang chủ</a>
-<section><h2>Tư vấn AI bằng Google Gemini</h2><p>Tính năng AI là lựa chọn riêng, chỉ hoạt động sau khi bạn đồng ý trong cửa sổ tư vấn. Website gửi loại không gian, diện tích, số phòng ngủ, phong cách, ưu tiên, mức đầu tư dạng lựa chọn và chủ đề; không gửi tên, điện thoại, email, địa chỉ, ảnh hoặc hồ sơ khách hàng từ biểu mẫu liên hệ.</p><p>Ở gói miễn phí của Gemini API, Google có thể dùng đầu vào và đầu ra để cung cấp, cải thiện và phát triển sản phẩm; có thể có người đánh giá nội dung. Không cung cấp thông tin cá nhân, bí mật hoặc hồ sơ khách cho dịch vụ miễn phí. Xem <a href="https://ai.google.dev/gemini-api/docs/terms" target="_blank" rel="noopener noreferrer">điều khoản Gemini API</a>.</p><p>Báo cáo AI là tư vấn tham khảo, không phải khảo sát, báo giá, cam kết kỹ thuật hoặc xác nhận giao dịch. Nội dung trả lời chỉ được hiển thị trong phiên trang, không được tính năng này ghi vào CRM. Máy chủ lưu bộ đếm chống lạm dụng theo thời gian và dấu băm mạng, không lưu nội dung tư vấn vào bộ đếm; dữ liệu do Google xử lý tuân theo điều khoản của Google.</p><p>Bạn có thể đóng cửa sổ AI và dùng form tư vấn hoặc chat nhân viên. Chuyển nhu cầu sang form chỉ điền các lựa chọn; việc gửi liên hệ vẫn cần thao tác và đồng ý riêng của bạn.</p></section></main>
+<section><h2 id="tu-van-ai" tabindex="-1">Tư vấn AI bằng Google Gemini</h2><p>Tính năng AI là lựa chọn riêng, chỉ hoạt động sau khi bạn đồng ý trong cửa sổ tư vấn. Website gửi loại không gian, diện tích, số phòng ngủ, phong cách, ưu tiên, mức đầu tư dạng lựa chọn và chủ đề; không gửi tên, điện thoại, email, địa chỉ, ảnh hoặc hồ sơ khách hàng từ biểu mẫu liên hệ.</p><p>Ở gói miễn phí của Gemini API, Google có thể dùng đầu vào và đầu ra để cung cấp, cải thiện và phát triển sản phẩm; có thể có người đánh giá nội dung. Không cung cấp thông tin cá nhân, bí mật hoặc hồ sơ khách cho dịch vụ miễn phí. Xem <a href="https://ai.google.dev/gemini-api/docs/terms" target="_blank" rel="noopener noreferrer">điều khoản Gemini API</a>.</p><p>Báo cáo AI là tư vấn tham khảo, không phải khảo sát, báo giá, cam kết kỹ thuật hoặc xác nhận giao dịch. Nội dung trả lời chỉ được hiển thị trong phiên trang, không được tính năng này ghi vào CRM. Máy chủ lưu bộ đếm chống lạm dụng theo thời gian và dấu băm mạng, không lưu nội dung tư vấn vào bộ đếm; dữ liệu do Google xử lý tuân theo điều khoản của Google.</p><p>Bạn có thể đóng cửa sổ AI và dùng form tư vấn hoặc chat nhân viên. Chuyển nhu cầu sang form chỉ điền các lựa chọn; việc gửi liên hệ vẫn cần thao tác và đồng ý riêng của bạn.</p></section></main>
 <footer>© ATELIER HOME · <a href="mailto:infinitimoney@icloud.com">Liên hệ quyền riêng tư</a></footer>
 </body>
 </html>
